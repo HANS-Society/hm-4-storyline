@@ -12,7 +12,7 @@ Picture a HANS Society member watching a short video on their phone. They’ve b
 
 A cursor blinks beneath the title of the video. The frame folds down to the size of an idea card in Content Corner. A member’s request for a short animated guide to the Hivemind is sitting right there on the board.
 
-A second member reads the request. Their pointer starts to move past it, then doubles back. They’ve thought of something the video needs. They leave a comment asking to see where to write a first comment. The author folds that suggestion into the proposal. A blue line under the new words lets us follow them through the vote and onto the page where members and their AI agents work out the story.
+A second member reads the request. Their pointer starts to move past it, then doubles back. They remember getting stuck on their first visit. What if the video showed new members exactly where to join the conversation? The author folds that suggestion into the proposal. A blue line under the new words lets us follow them through the vote and onto the page where members and their AI agents work out the story.
 
 After the author signs off, that page becomes a row of storyboard panels. The first panel grows to fill the screen. We’re back at the opening title, except now the camera pulls back a little farther. The blinking cursor belongs to the comment box on another member’s idea. The viewer can take it from here.
 
@@ -28,13 +28,13 @@ The six scenes run continuously for 56 seconds. A white pointer belongs to the a
 
 Against deep navy, “The Hivemind” fills the phone screen. A cursor blinks twice beneath it. Each blink sounds like a soft key tap. On the word “idea,” the frame folds inward, revealing the title on a card under “Content Corner.”
 
-**Narrator** “This video started as one member’s idea. Here’s how it got here.”
+**Narrator** “A HANS member pitched an idea for a video. You’re watching it.”
 
 ### Scene 02
 
 **6–16 seconds · 10 seconds**
 
-The card rewinds into the Hivemind’s room list. The white pointer opens “Content Corner” and taps “Create.” In the draft we see “The Hivemind” and “An animated guide for new members.” The author selects “Video” and a length of 30 to 60 seconds. A firm tap on “Post” lands the card back where we first saw it.
+The card rewinds into the Hivemind’s room list. The white pointer opens “Content Corner” and taps “Create.” In the draft we see “The Hivemind” and “An animated guide for new members.” The author picks “Video” and “30–60 sec” from the options. A firm tap on “Post” lands the card back where we first saw it.
 
 **Narrator** “The Hivemind is HANS Society’s idea board. Pick a room, tap Create and tell people what you’d like to make.”
 
@@ -42,9 +42,9 @@ The card rewinds into the Hivemind’s room list. The white pointer opens “Con
 
 **16–27 seconds · 11 seconds**
 
-On the open idea, the blue pointer upvotes, drifts away, then returns to “Add a comment.” Three quick keystrokes resolve into “Show me where to leave my first comment.” The reader taps “Comment.” The white pointer chooses “Merge,” works the suggestion into the description and presses “Post.” A blue underline stays with the added words.
+On the open idea, the blue pointer upvotes, drifts away, then returns to “Add a comment.” A burst of typing gives us “Show new members where to leave a comment.” The reader taps “Comment.” The white pointer chooses “Merge,” works the suggestion into the description and presses “Post.” A blue underline stays with the added words.
 
-**Narrator** “You can upvote an idea or leave a suggestion like this one. The author can merge your comment into the post.”
+**Narrator** “You can upvote a post. Got a suggestion? Leave a comment, and the author can merge it into the idea.”
 
 ### Scene 04
 
@@ -68,7 +68,7 @@ In “Open builds,” a member takes a writing task for the video. The blue unde
 
 The first panel opens into “The Hivemind” again. On the second key tap, pull back to reveal a different idea with “Add a comment” beneath it. The blue line settles under the field. Hold the blinking cursor there for the final two seconds as the music resolves.
 
-**Narrator** “That suggestion became this ending. Open an idea in the Hivemind. What would you add?”
+**Narrator** “There’s the comment box. Open an idea in the Hivemind. What would you add?”
 
 ## Look and sound
 
