@@ -1,0 +1,71 @@
+name: hivemind/documents
+# The document check of a Hivemind tracks build (docs/HIVEMIND.md H124, H178), written into the repository by
+# scripts/factory/make-competition.mjs for a bundle that names its phase. It asks the checker from main for the phase's
+# documents, then checks each one the pull request's tree has with the rules of tests/public/track-rules.mjs;
+# factory/gate runs the same rules as the public tests, and this check says the result on a line of its own.
+# The checker comes from main (the merge commit's first parent), never from the pull request, which cannot change it.
+# The documents are read from git's objects as data, with no checkout, and are never run. Node is the only program
+# that reads them, with its permission model: it may read the checker and the documents, nothing else. Nothing is
+# installed. The job's token can do nothing, and nothing reads it: no secrets, no caches, actions pinned by commit,
+# every step's shell by its full path.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions: {}
+concurrency:
+  group: hivemind-documents-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+defaults:
+  run:
+    shell: /usr/bin/bash --noprofile --norc -eo pipefail {0}
+jobs:
+  documents:
+    name: hivemind/documents
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+          check-latest: true
+      # The merge commit of this run and its parents, by address, with no credential and none of the user's or the
+      # system's git config, https only, no redirect. For a pull request, github.repository is always the base
+      # repository, fork or not.
+      - name: Fetch the pull request
+        env:
+          REPO: ${{ github.repository }}
+        run: |
+          case "$REPO" in HANS-Society/*) ;; *) echo "::error title=hivemind/documents::This check runs only in a HANS-Society repository."; exit 1 ;; esac
+          export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0
+          safe="-c protocol.allow=never -c protocol.https.allow=always -c http.followRedirects=false -c credential.helper= -c core.hooksPath=/dev/null -c core.fsmonitor=false"
+          mkdir -m 755 /tmp/hivemind-documents
+          git $safe init -q --template= /tmp/hivemind-documents/tree
+          if ! git $safe -C /tmp/hivemind-documents/tree fetch -q --no-tags --depth=2 "https://github.com/$REPO.git" "$GITHUB_SHA"; then
+            echo "::error title=hivemind/documents::The pull request could not be fetched. Run the check again later, and tell HANS if it still fails."; exit 1
+          fi
+      # The checker from main; its list of the phase's documents, each path checked against a fixed pattern; each one
+      # the pull request's tree has, as a file of bytes. Then node reads them, allowed to read those two folders only. It
+      # prints our own words, never a document's text.
+      - name: Check the documents
+        run: |
+          export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0
+          safe="-c protocol.allow=never -c core.hooksPath=/dev/null -c core.fsmonitor=false"
+          tree=/tmp/hivemind-documents/tree
+          mkdir trusted documents
+          git $safe -C "$tree" archive --format=tar "$GITHUB_SHA^1" tests/public/doc-rules.mjs tests/public/track-rules.mjs tests/public/track-phase.mjs tests/public/track-check.mjs | tar -x -C trusted
+          list="$(node --permission --allow-fs-read="$PWD/trusted" trusted/tests/public/track-check.mjs --list)"
+          args=()
+          n=0
+          while IFS= read -r path; do
+            if [[ ! "$path" =~ ^[a-z]+/([a-z]+-[0-9][0-9]/)?[A-Za-z]+\.(md|json)$ ]]; then
+              echo "::error title=hivemind/documents::The checker's list of documents is not as expected. Tell HANS."; exit 1
+            fi
+            if [ "$(git $safe -C "$tree" cat-file -t "$GITHUB_SHA:$path" 2> /dev/null)" = blob ]; then
+              n=$((n + 1))
+              git $safe -C "$tree" cat-file blob "$GITHUB_SHA:$path" > "documents/$n"
+              args+=("--doc" "$path" "documents/$n")
+            fi
+          done <<< "$list"
+          if [ "${#args[@]}" -eq 0 ]; then echo "No document yet: nothing to check."; exit 0; fi
+          node --permission --allow-fs-read="$PWD/trusted" --allow-fs-read="$PWD/documents" trusted/tests/public/track-check.mjs "${args[@]}"

@@ -1,0 +1,15 @@
+{
+  "key": "HM-1",
+  "kind": "build",
+  "title": "Write the storyline",
+  "ubai": 18000,
+  "hours": 5,
+  "dependsOn": [],
+  "paths": [
+    "storyline/**"
+  ],
+  "packages": [],
+  "tests": [
+    "tests/public/storyline.test.mjs"
+  ]
+}
