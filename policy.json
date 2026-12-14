@@ -1,0 +1,73 @@
+{
+  "format": "hans-factory-policy/1",
+  "competition": "hm-4-storyline",
+  "hosts": [
+    "app.joinhans.io",
+    "cheatsheetseries.owasp.org",
+    "datatracker.ietf.org",
+    "developer.mozilla.org",
+    "docs.base.org",
+    "docs.github.com",
+    "docs.soliditylang.org",
+    "docs.superseed.xyz",
+    "eips.ethereum.org",
+    "en.wikipedia.org",
+    "ethereum.org",
+    "github.com",
+    "html.spec.whatwg.org",
+    "joinhans.io",
+    "nodejs.org",
+    "owasp.org",
+    "registry.npmjs.org",
+    "web.dev",
+    "www.joinhans.io",
+    "www.postgresql.org",
+    "www.rfc-editor.org",
+    "www.w3.org"
+  ],
+  "packages": [],
+  "limits": {
+    "maxFileBytes": 100000,
+    "maxLockfileBytes": 2000000,
+    "maxChangedFiles": 100,
+    "maxCodeLineLength": 500,
+    "maxBlobChars": 200,
+    "testTimeoutMs": 60000,
+    "outputBytes": 1000000,
+    "coverageLines": 80,
+    "minEdgeTests": 3
+  },
+  "style": {
+    "finalNewline": true,
+    "trailingSpace": false,
+    "tabs": false,
+    "maxLineLength": 120
+  },
+  "steps": [],
+  "publicTests": {
+    "tests/public/storyline.test.mjs": {
+      "tests": 7,
+      "sha256": "c0c1ccf948ab1d69d164fc57097cd4f119df37bee7ca7ad623566ff99f38a5f4"
+    }
+  },
+  "tasks": {
+    "HM-1": {
+      "kind": "build",
+      "paths": [
+        "storyline/**"
+      ],
+      "packages": [],
+      "dependsOn": [],
+      "tests": [
+        "tests/public/storyline.test.mjs"
+      ]
+    },
+    "HM-A1": {
+      "kind": "attack",
+      "target": "HM-1"
+    },
+    "HM-V1": {
+      "kind": "verify"
+    }
+  }
+}
